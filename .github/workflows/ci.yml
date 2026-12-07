@@ -36,3 +36,45 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  # Gherkin scenarios in features/, run against a throwaway local Supabase
+  # built from supabase/migrations. No hosted project or secret is used.
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Start local Supabase (applies migrations)
+        run: npx supabase start -x studio,imgproxy,mailpit,realtime,edge-runtime,logflare,vector,supavisor
+
+      - name: Load local connection details
+        run: |
+          npx supabase status -o env > /tmp/sb.env
+          set -a; . /tmp/sb.env; set +a
+          echo "SUPABASE_URL=${API_URL}" >> "$GITHUB_ENV"
+          echo "SUPABASE_ANON_KEY=${ANON_KEY:-$PUBLISHABLE_KEY}" >> "$GITHUB_ENV"
+          echo "::add-mask::${SERVICE_ROLE_KEY:-$SECRET_KEY}"
+          echo "SUPABASE_SERVICE_ROLE_KEY=${SERVICE_ROLE_KEY:-$SECRET_KEY}" >> "$GITHUB_ENV"
+
+      - name: Run Gherkin scenarios
+        run: npm run test:features
+
+      - name: Upload readable report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-report
+          path: reports/cucumber.html
+
+      - name: Stop local Supabase
+        if: always()
+        run: npx supabase stop --no-backup
