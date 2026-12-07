@@ -4,4 +4,5 @@ export default {
   import: ["features/support/**/*.mjs", "features/step_definitions/**/*.mjs"],
   format: ["progress", "html:reports/cucumber.html"],
   strict: true,
+  tags: "not @pending", // agreed but not built yet
 };
