@@ -24,9 +24,13 @@ Feature: Firms can only see and change their own data
     Then I can see 1 document for "Lee Jones"
     And I can download the photo for "Lee Jones"
 
-  Scenario: A user cannot edit or delete another firm's operative
+  Scenario: A user cannot rename another firm's operative
     When I sign in as a user from "Northbridge Access"
     And I try to rename the operative "Lee Jones" to "Hacked"
+    Then the operative "Lee Jones" is unchanged
+
+  Scenario: A user cannot delete another firm's operative
+    When I sign in as a user from "Northbridge Access"
     And I try to delete the operative "Lee Jones"
     Then the operative "Lee Jones" is unchanged
 
