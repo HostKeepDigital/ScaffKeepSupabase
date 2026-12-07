@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScaffKeep – launching January 2027</title>
+  <meta name="description" content="ScaffKeep tracks CISRS cards, insurance and RAMS for UK scaffolding contractors, and reminds you before anything expires. Launching January 2027.">
+  <meta name="robots" content="index, follow">
+  <style>
+    :root {
+      --bg: hsl(210 20% 98%);
+      --fg: hsl(0 0% 4%);
+      --muted: hsl(215 16% 40%);
+      --primary: hsl(222 47% 11%);
+      --card: #fff;
+      --line: hsl(214 32% 91%);
+      --green: hsl(142 64% 30%);
+      --amber: hsl(32 95% 40%);
+      --red: hsl(0 72% 45%);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: hsl(222 47% 6%); --fg: hsl(210 20% 98%); --muted: hsl(215 20% 70%);
+        --primary: hsl(210 20% 98%); --card: hsl(222 40% 10%); --line: hsl(222 30% 20%);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+      background: var(--bg); color: var(--fg);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main { flex: 1; width: 100%; max-width: 640px; margin: 0 auto; padding: 64px 24px 32px; }
+    .brand { font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; }
+    .badge {
+      display: inline-block; margin-top: 40px; padding: 4px 12px; border-radius: 999px;
+      border: 1px solid var(--line); color: var(--muted); font-size: 0.85rem;
+    }
+    h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.15; letter-spacing: -0.02em; margin: 16px 0 16px; }
+    .lead { color: var(--muted); font-size: 1.1rem; margin: 0 0 32px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; }
+    .card ul { list-style: none; margin: 0; padding: 0; }
+    .card li { display: flex; gap: 12px; align-items: baseline; padding: 6px 0; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; transform: translateY(1px); }
+    .g { background: var(--green); } .a { background: var(--amber); } .r { background: var(--red); }
+    .contact { margin-top: 32px; }
+    a { color: var(--primary); font-weight: 600; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8rem; padding: 20px 24px; text-align: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">ScaffKeep</div>
+
+    <span class="badge">Launching January 2027</span>
+    <h1>Stop chasing paperwork. Know who's in date.</h1>
+    <p class="lead">
+      ScaffKeep is a compliance tracking tool built for UK scaffolding contractors.
+      It keeps your operatives' records in one place and reminds you before anything expires.
+    </p>
+
+    <div class="card">
+      <ul>
+        <li><span class="dot g"></span><span>CISRS cards, public and employers' liability insurance, and RAMS in one place</span></li>
+        <li><span class="dot a"></span><span>Reminders before a card or certificate runs out</span></li>
+        <li><span class="dot r"></span><span>Operatives upload their own documents from their phone with a secure link</span></li>
+      </ul>
+    </div>
+
+    <p class="contact">
+      We're taking on a small number of firms for a free pilot in January.
+      Interested? Email <a href="mailto:support@keepsuitetechnologies.co.uk">support@keepsuitetechnologies.co.uk</a>.
+    </p>
+  </main>
+
+  <footer>
+    ScaffKeep is a product of Keepsuite Technologies Ltd · Company no. 17084415 ·
+    37 Battersby Street, Ince, Wigan, WN2 2LZ · ICO registration ZC113158
+  </footer>
+</body>
+</html>
