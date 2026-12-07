@@ -11,7 +11,8 @@
     "typecheck": "tsc -p ./jsconfig.json",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:features": "cucumber-js"
+    "test:features": "cucumber-js",
+    "test:quarantine": "cucumber-js --profile quarantine"
   },
   "dependencies": {
     "@base44/sdk": "^0.8.64",
