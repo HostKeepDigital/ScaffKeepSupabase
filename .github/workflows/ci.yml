@@ -78,3 +78,48 @@ jobs:
       - name: Stop local Supabase
         if: always()
         run: npx supabase stop --no-backup
+
+  # Known-failing scenarios tagged @quarantine. Runs only on pushes to main,
+  # reports the result, and never blocks: the real gate is the integration job.
+  quarantine:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Start local Supabase (applies migrations)
+        run: npx supabase start -x studio,imgproxy,mailpit,realtime,edge-runtime,logflare,vector,supavisor
+
+      - name: Load local connection details
+        run: |
+          npx supabase status -o env > /tmp/sb.env
+          set -a; . /tmp/sb.env; set +a
+          echo "SUPABASE_URL=${API_URL}" >> "$GITHUB_ENV"
+          echo "SUPABASE_ANON_KEY=${ANON_KEY:-$PUBLISHABLE_KEY}" >> "$GITHUB_ENV"
+          echo "::add-mask::${SERVICE_ROLE_KEY:-$SECRET_KEY}"
+          echo "SUPABASE_SERVICE_ROLE_KEY=${SERVICE_ROLE_KEY:-$SECRET_KEY}" >> "$GITHUB_ENV"
+
+      - name: Run quarantined scenarios
+        run: npm run test:quarantine
+
+      - name: Upload quarantine report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quarantine-report
+          path: reports/quarantine.html
+          if-no-files-found: ignore
+
+      - name: Stop local Supabase
+        if: always()
+        run: npx supabase stop --no-backup
